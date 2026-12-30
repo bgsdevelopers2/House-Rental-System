@@ -1,6 +1,7 @@
 FROM php:8.2-apache
 
-RUN a2enmod rewrite
+RUN a2enmod rewrite \
+    && echo "output_buffering = 4096" > /usr/local/etc/php/conf.d/custom.ini
 
 COPY house_rental/house_rental/ /var/www/html/
 

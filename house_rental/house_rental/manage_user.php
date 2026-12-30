@@ -1,6 +1,8 @@
 <?php 
 include('db_connect.php');
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+	session_start();
+}
 if(isset($_GET['id'])){
 $user = $conn->query("SELECT * FROM users where id = ?", [(int)$_GET['id']]);
 if($user && $user->num_rows > 0){

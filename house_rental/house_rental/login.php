@@ -1,40 +1,38 @@
+<?php
+ob_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+if (isset($_SESSION['login_id'])) {
+    header("location:index.php?page=home");
+    exit;
+}
+include('./db_connect.php');
+if (!isset($_SESSION['system'])) {
+    $sysQry = $conn->query("SELECT * FROM system_settings limit 1");
+    $system = ($sysQry && $sysQry->num_rows > 0) ? $sysQry->fetch_array() : [];
+    if ($system) {
+        foreach ($system as $k => $v) {
+            $_SESSION['system'][$k] = $v;
+        }
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
-<?php 
-session_start();
-include('./db_connect.php');
-ob_start();
-if(!isset($_SESSION['system'])){
-	$sysQry = $conn->query("SELECT * FROM system_settings limit 1");
-	$system = ($sysQry && $sysQry->num_rows > 0) ? $sysQry->fetch_array() : [];
-	if($system){
-		foreach($system as $k => $v){
-			$_SESSION['system'][$k] = $v;
-		}
-	}
-}
-ob_end_flush();
-?>
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
   <title><?php echo $_SESSION['system']['name'] ?? 'House Rental Management System' ?></title>
- 	
 
 <?php include('./header.php'); ?>
-<?php 
-if(isset($_SESSION['login_id']))
-header("location:index.php?page=home");
-
-?>
 
 </head>
 <style>
 	body{
 		width: 100%;
 	    height: calc(100%);
-	    /*background: #007bff;*/
 	}
 	main#main{
 		width:100%;
@@ -58,9 +56,6 @@ header("location:index.php?page=home");
 		background:#59b6ec61;
 		display: flex;
 		align-items: center;
-		/*background: url(assets/uploads/blood-cells.jpg);
-	    background-repeat: no-repeat;
-	    background-size: cover;*/
 	}
 	#login-right .card{
 		margin: auto;
@@ -82,7 +77,6 @@ div#login-right::before {
     left: 0;
     width: calc(100%);
     height: calc(100%);
-    /*background: #000000e0;*/
 }
 
 </style>
@@ -92,11 +86,12 @@ div#login-right::before {
 
   <main id="main" class=" bg-light">
   		<div id="login-left" class="bg-dark">
+  			<div class="logo"><span class="fa fa-home"></span></div>
   		</div>
 
   		<div id="login-right" class="bg-light">
   			<div class="w-100">
-			<h4 class="text-white text-center"><b><?php echo $_SESSION['system']['name'] ?? 'House Rental Management System' ?></b></h4>
+			<h4 class="text-dark text-center"><b><?php echo $_SESSION['system']['name'] ?? 'House Rental Management System' ?></b></h4>
 			<br>
 			<br>
   			<div class="card col-md-8">
