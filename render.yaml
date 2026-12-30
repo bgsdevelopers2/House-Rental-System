@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: house-rental-system
+    runtime: docker
+    plan: free
+    healthCheckPath: /health.php
+    envVars:
+      - key: CF_ACCOUNT_ID
+        sync: false
+      - key: CF_DATABASE_ID
+        sync: false
+      - key: CF_API_TOKEN
+        sync: false

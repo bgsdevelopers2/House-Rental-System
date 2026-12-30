@@ -1,0 +1,9 @@
+.git
+.gitignore
+.env
+*.sqlite
+*.db
+__pycache__/
+README.md
+render.yaml
+scripts/
